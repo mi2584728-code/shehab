@@ -226,23 +226,34 @@
   let touchStart = null;
   canvas.addEventListener('touchstart', function (e) {
     if (!ready) return;
-    const t = e.changedTouches[0];
-    touchStart = { x: t.clientX, y: t.clientY, t: Date.now() };
+    const t = e.changedTouches[0] || e.touches[0];
+    if (!t) return;
+    touchStart = { x: t.clientX, y: t.clientY, lx: t.clientX, ly: t.clientY, t: Date.now() };
     SH.Audio.init(); SH.Audio.resume();
+    e.preventDefault();
+  }, { passive: false });
+
+  canvas.addEventListener('touchmove', function (e) {
+    if (!touchStart) return;
+    const t = e.changedTouches[0] || e.touches[0];
+    if (t) { touchStart.lx = t.clientX; touchStart.ly = t.clientY; }
     e.preventDefault();
   }, { passive: false });
 
   canvas.addEventListener('touchend', function (e) {
     if (!ready || !touchStart) return;
-    const t = e.changedTouches[0];
-    const dx = t.clientX - touchStart.x;
-    const dy = t.clientY - touchStart.y;
+    const t = e.changedTouches[0] || e.touches[0];
+    // لو المتصفح مبعتش نقطة النهاية، بنستخدم آخر نقطة معروفة
+    const ex = t ? t.clientX : touchStart.lx;
+    const ey = t ? t.clientY : touchStart.ly;
+    const dx = ex - touchStart.x;
+    const dy = ey - touchStart.y;
     const dt = Date.now() - touchStart.t;
     touchStart = null;
-    if (game.state !== 'playing') return;
+    if (game.state !== 'playing') { e.preventDefault(); return; }
     const TH = 26;
     if (Math.abs(dx) < TH && Math.abs(dy) < TH) {
-      if (dt < 300) game.input('jump');
+      if (dt < 400) game.input('jump');
     } else if (Math.abs(dx) > Math.abs(dy)) {
       game.input(dx > 0 ? 'right' : 'left');
     } else {
@@ -250,6 +261,8 @@
     }
     e.preventDefault();
   }, { passive: false });
+
+  canvas.addEventListener('touchcancel', function () { touchStart = null; }, { passive: true });
 
   /* أزرار اللمس */
   Array.prototype.forEach.call(document.querySelectorAll('.tbtn'), function (btn) {
