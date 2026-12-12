@@ -170,6 +170,16 @@ html, body {
 /* ---------------- الموبايل ---------------- */
 @media (max-width: 560px) {
   .how { flex-direction: column; }
+  /* شريط أفضل نتيجة بيتنقل تحت عشان ميزحمش صناديق النقاط */
+  .hud-best {
+    top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 92px);
+    inset-inline-start: 50%; transform: translateX(50%);
+  }
+  /* الدروع والكومبو وزر الإيقاف بيتنقلوا تحت الصناديق على الموبايل */
+  #hud .hud-row-bottom {
+    position: fixed; top: calc(env(safe-area-inset-top, 0px) + 68px);
+    inset-inline: 10px;
+  }
   .hud-box { min-width: 68px; padding: 3px 9px; }
   .hud-value { font-size: 17px; }
   .panel { padding: 18px 14px 14px; border-radius: 18px; }
