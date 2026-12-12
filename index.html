@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>شهاب — Shehab | لعبة 3D بـ WebGL</title>
+<meta name="description" content="شهاب Shehab — لعبة سباق نيون ثلاثية الأبعاد تعمل في المتصفح بـ WebGL خام: مصفوفات وتحويلات ومظللات مكتوبة يدويًا بدون أي مكتبة. اجمع الطاقة، تفادَ الحواجز، واكسر رقمك على الموبايل والكمبيوتر.">
+<meta name="theme-color" content="#05060d">
+<meta property="og:title" content="شهاب — Shehab">
+<meta property="og:description" content="لعبة سباق نيون 3D في المتصفح بـ WebGL خام بدون مكتبات.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-label="شاشة اللعبة"></canvas>
+
+<!-- ============ شريط المعلومات ============ -->
+<div id="hud" class="hidden" aria-live="polite">
+  <div class="hud-row">
+    <div class="hud-box">
+      <span class="hud-label">النقاط</span>
+      <span id="hud-score" class="hud-value">0</span>
+    </div>
+    <div class="hud-box">
+      <span class="hud-label">المسافة</span>
+      <span id="hud-dist" class="hud-value">0<span class="hud-unit">م</span></span>
+    </div>
+    <div class="hud-box">
+      <span class="hud-label">السرعة</span>
+      <span id="hud-speed" class="hud-value">0<span class="hud-unit">كم/س</span></span>
+    </div>
+  </div>
+  <div class="hud-row hud-row-bottom">
+    <div id="hud-shields" class="hud-shields"></div>
+    <div id="hud-combo" class="hud-combo"></div>
+    <button id="btn-pause" class="hud-btn" type="button" aria-label="إيقاف مؤقت">⏸</button>
+  </div>
+  <div id="hud-best" class="hud-best">أفضل نتيجة: <span id="hud-best-val">0</span></div>
+</div>
+
+<!-- ============ أزرار اللمس ============ -->
+<div id="touch" class="hidden">
+  <button class="tbtn" data-act="left" type="button" aria-label="يسار">◀</button>
+  <button class="tbtn" data-act="jump" type="button" aria-label="قفز">⤒</button>
+  <button class="tbtn" data-act="slide" type="button" aria-label="انزلاق">⤓</button>
+  <button class="tbtn" data-act="right" type="button" aria-label="يمين">▶</button>
+</div>
+
+<!-- ============ الشاشات ============ -->
+<div id="screens">
+
+  <section id="screen-start" class="screen">
+    <div class="panel">
+      <h1 class="title">شهاب<span class="title-en">Shehab</span></h1>
+      <p class="subtitle">سباق نيون ثلاثي الأبعاد — بـ WebGL خام</p>
+      <p class="lead">اجمع الطاقة، تفادَ الحواجز، واكسر رقمك.</p>
+      <div class="how">
+        <div class="how-col">
+          <h3>الكمبيوتر</h3>
+          <p><b>◀ ▶</b> أو <b>A D</b> للتحرك بين الحارات</p>
+          <p><b>مسافة</b> للقفز</p>
+          <p><b>▼</b> أو <b>S</b> للانزلاق</p>
+          <p><b>P</b> إيقاف مؤقت</p>
+        </div>
+        <div class="how-col">
+          <h3>الموبايل</h3>
+          <p>اسحب <b>يمين/شمال</b> للتحرك</p>
+          <p>اسحب <b>لفوق</b> للقفز</p>
+          <p>اسحب <b>لتحت</b> للانزلاق</p>
+          <p>أو استخدم الأزرار تحت</p>
+        </div>
+      </div>
+      <button id="btn-start" class="btn btn-primary" type="button">ابدأ اللعب</button>
+      <div class="toggles">
+        <button id="btn-sound" class="btn btn-ghost" type="button">الصوت: مفتوح</button>
+        <button id="btn-quality" class="btn btn-ghost" type="button">الجودة: عالية</button>
+      </div>
+      <p class="foot">الهدف: ٣٠٠٠ متر · ٣ دروع · ٥ حارات</p>
+    </div>
+  </section>
+
+  <section id="screen-pause" class="screen hidden">
+    <div class="panel">
+      <h2 class="title-sm">إيقاف مؤقت</h2>
+      <p class="lead">خذ نفسك... الطريق مستنيك.</p>
+      <button id="btn-resume" class="btn btn-primary" type="button">استمر</button>
+      <div class="toggles">
+        <button id="btn-restart-p" class="btn btn-ghost" type="button">إعادة من الأول</button>
+        <button id="btn-menu-p" class="btn btn-ghost" type="button">القائمة</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-over" class="screen hidden">
+    <div class="panel">
+      <h2 class="title-sm" id="over-title">انتهت اللعبة</h2>
+      <p class="lead" id="over-reason">اصطدمت بحاجز</p>
+      <div class="stats">
+        <div class="stat"><span class="stat-label">النقاط</span><span class="stat-value" id="over-score">0</span></div>
+        <div class="stat"><span class="stat-label">المسافة</span><span class="stat-value" id="over-dist">0م</span></div>
+        <div class="stat"><span class="stat-label">أفضل نتيجة</span><span class="stat-value" id="over-best">0</span></div>
+      </div>
+      <p class="newbest hidden" id="over-newbest">رقم قياسي جديد!</p>
+      <button id="btn-retry" class="btn btn-primary" type="button">أعد المحاولة</button>
+      <div class="toggles">
+        <button id="btn-menu-o" class="btn btn-ghost" type="button">القائمة</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-win" class="screen hidden">
+    <div class="panel">
+      <h2 class="title-sm win">وصلت!</h2>
+      <p class="lead" id="win-reason">أكملت الطريق كله</p>
+      <div class="stats">
+        <div class="stat"><span class="stat-label">النقاط</span><span class="stat-value" id="win-score">0</span></div>
+        <div class="stat"><span class="stat-label">الزمن</span><span class="stat-value" id="win-time">0ث</span></div>
+        <div class="stat"><span class="stat-label">أفضل نتيجة</span><span class="stat-value" id="win-best">0</span></div>
+      </div>
+      <button id="btn-again" class="btn btn-primary" type="button">العب تاني</button>
+      <div class="toggles">
+        <button id="btn-menu-w" class="btn btn-ghost" type="button">القائمة</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-error" class="screen hidden">
+    <div class="panel">
+      <h2 class="title-sm">المتصفح مش داعم WebGL</h2>
+      <p class="lead">اللعبة محتاجة WebGL. جرّب تحديث المتصفح أو تشغيله من كروم.</p>
+    </div>
+  </section>
+</div>
+
+<div id="boot" class="boot">
+  <div class="boot-logo">شهاب</div>
+  <div class="boot-bar"><i id="boot-fill"></i></div>
+  <div class="boot-txt" id="boot-txt">بنجهّز المضلعات...</div>
+</div>
+
+<div id="flash" class="flash"></div>
+
+<script src="math.js"></script>
+<script src="gl.js"></script>
+<script src="meshes.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+<script src="render.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
