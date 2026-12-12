@@ -67,13 +67,17 @@
       /* الكاميرا: خلف اللاعب، بترتفع مع القفز، وبتتوسّع مع السرعة */
       const shakeX = (Math.random() - 0.5) * g.shake * 0.35;
       const shakeY = (Math.random() - 0.5) * g.shake * 0.35;
-      eye[0] = p.x * 0.45 + shakeX;
-      eye[1] = 3.05 + p.y * 0.42 + shakeY;
-      eye[2] = 6.9 - speed01 * 0.55;
+      // في الوضع الرأسي (الموبايل) الكاميرا بتبعد وترتفع عشان الطريق يبان
+      const portrait = aspect < 1;
+      const camZ = (portrait ? 10.2 : 6.9) - speed01 * 0.55;
+      const camY = (portrait ? 4.0 : 3.05) + p.y * 0.42;
+      eye[0] = p.x * (portrait ? 0.55 : 0.45) + shakeX;
+      eye[1] = camY + shakeY;
+      eye[2] = camZ;
       center[0] = p.x * 0.32;
-      center[1] = 1.05 + p.y * 0.22;
+      center[1] = (portrait ? 1.35 : 1.05) + p.y * 0.22;
       center[2] = -18;
-      const fov = U.toRad(58 + speed01 * 12);
+      const fov = U.toRad((portrait ? 66 : 58) + speed01 * 12);
       M4.perspective(proj, fov, aspect, 0.1, 620);
       M4.lookAt(view, eye, center, up);
       camPos[0] = eye[0]; camPos[1] = eye[1]; camPos[2] = eye[2];
