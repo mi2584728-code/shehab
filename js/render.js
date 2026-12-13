@@ -11,17 +11,17 @@
   /* لوحات الألوان لكل مرحلة */
   const PALETTES = [
     { // حزام الكويكبات
-      skyTop: [0.02, 0.03, 0.10], skyBottom: [0.10, 0.05, 0.24], accent: [0.35, 0.22, 0.85],
+      skyTop: [0.03, 0.04, 0.13], skyBottom: [0.17, 0.08, 0.36], accent: [0.48, 0.26, 1.0],
       fog: [0.04, 0.04, 0.11], ground: [0.07, 0.08, 0.13], rock: [0.55, 0.60, 0.76],
       orb: [0.35, 1.0, 0.85], side: [0.20, 0.95, 1.0]
     },
     { // السديم البنفسجي
-      skyTop: [0.05, 0.02, 0.13], skyBottom: [0.22, 0.05, 0.32], accent: [0.78, 0.25, 0.95],
+      skyTop: [0.07, 0.02, 0.17], skyBottom: [0.32, 0.07, 0.42], accent: [0.85, 0.30, 1.0],
       fog: [0.09, 0.03, 0.16], ground: [0.10, 0.05, 0.15], rock: [0.62, 0.50, 0.78],
       orb: [1.0, 0.75, 0.35], side: [0.85, 0.45, 1.0]
     },
     { // طريق الشمس
-      skyTop: [0.09, 0.02, 0.05], skyBottom: [0.38, 0.13, 0.06], accent: [1.0, 0.45, 0.16],
+      skyTop: [0.12, 0.03, 0.06], skyBottom: [0.50, 0.18, 0.08], accent: [1.0, 0.50, 0.18],
       fog: [0.16, 0.05, 0.04], ground: [0.16, 0.08, 0.05], rock: [0.78, 0.48, 0.36],
       orb: [1.0, 0.95, 0.45], side: [1.0, 0.65, 0.25]
     }
@@ -194,17 +194,14 @@
       });
 
       // 1) السماء (مربع ملء الشاشة)
-      const gl = GL.gl;
-      gl.disable(gl.CULL_FACE);
-      GL.draw(M.sky, M4.identity(this.model), 6, [1, 1, 1], [0, 0, 0], 0, 1);
-      gl.enable(gl.CULL_FACE);
+      GL.drawSky(M.sky, time);
 
       // 2) السديم والنجوم (دفعة جمعية واحدة)
       GL.beginBatch(GL.glow);
       for (let i = 0; i < this.nebula.length; i++) {
         const n = this.nebula[i];
         const tw = 0.5 + 0.5 * Math.sin(time * 0.35 + n.ph);
-        GL.push(GL.glow, n.x, n.y, n.z, n.s, n.c[0], n.c[1], n.c[2], 0.16 + tw * 0.08);
+        GL.push(GL.glow, n.x, n.y, n.z, n.s, n.c[0], n.c[1], n.c[2], 0.20 + tw * 0.10);
       }
       for (let i = 0; i < this.stars.length; i++) {
         const s = this.stars[i];

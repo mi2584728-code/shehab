@@ -339,6 +339,29 @@
       this.tris += mesh.count / 3;
     },
 
+    /* السماء: مربع في إحداثيات القطع — بيتفرض له مصفوفة وحدة مؤقتًا */
+    drawSky(mesh, time) {
+      const gl = this.gl;
+      gl.uniformMatrix4fv(this.u.uProj, false, IDENT);
+      gl.uniformMatrix4fv(this.u.uView, false, IDENT);
+      gl.uniform1f(this.u.uMode, 6);
+      gl.uniform1f(this.u.uAlpha, 1);
+      gl.uniform1f(this.u.uTime, time);
+      gl.disable(gl.CULL_FACE);
+      gl.depthMask(false);
+      gl.bindBuffer(gl.ARRAY_BUFFER, mesh.vbo);
+      this.bindAttribs();
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.ibo);
+      gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_SHORT, 0);
+      this.drawCalls++;
+      this.tris += mesh.count / 3;
+      gl.depthMask(true);
+      gl.enable(gl.CULL_FACE);
+      // نرجّع مصفوفات الكاميرا الحقيقية
+      gl.uniformMatrix4fv(this.u.uProj, false, this.proj);
+      gl.uniformMatrix4fv(this.u.uView, false, this.view);
+    },
+
     /* سبرايت مسطح (ظل) على الأرض: مستطيل أفقي */
     shadowQuad(mesh, x, z, sx, sz, alpha) {
       const gl = this.gl;
