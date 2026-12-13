@@ -343,7 +343,7 @@
     shadowQuad(mesh, x, z, sx, sz, alpha) {
       const gl = this.gl;
       gl.uniform1f(this.u.uMode, 5);
-      SH.M4.compose(this.modelTmp || (this.modelTmp = SH.M4.create()), x, 0.02, z, -Math.PI / 2, 0, 0, sx, sz, 1);
+      SH.M4.compose(this.modelTmp || (this.modelTmp = SH.M4.create()), x, 0.02, z, 0, 0, 0, sx, 1, sz);
       gl.uniformMatrix4fv(this.u.uModel, false, this.modelTmp);
       SH.M4.normalMatrix(this.normalMat, this.modelTmp);
       gl.uniformMatrix3fv(this.u.uNormalMat, false, this.normalMat);

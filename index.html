@@ -2,151 +2,238 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>شهاب — Shehab | لعبة 3D بـ WebGL</title>
-<meta name="description" content="شهاب Shehab — لعبة سباق نيون ثلاثية الأبعاد تعمل في المتصفح بـ WebGL خام: مصفوفات وتحويلات ومظللات مكتوبة يدويًا بدون أي مكتبة. اجمع الطاقة، تفادَ الحواجز، واكسر رقمك على الموبايل والكمبيوتر.">
-<meta name="theme-color" content="#05060d">
-<meta property="og:title" content="شهاب — Shehab">
-<meta property="og:description" content="لعبة سباق نيون 3D في المتصفح بـ WebGL خام بدون مكتبات.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#05060f">
+<title>شهاب — لعبة ثلاثية الأبعاد في المتصفح | Shehab 3D</title>
+<meta name="description" content="شهاب لعبة ثلاثية الأبعاد بتشتغل في المتصفح بـ WebGL خام بدون أي مكتبة: خمس حارات، ثلاث مراحل، باور أب، صوت مولّد بالكود، وواجهة عربية كاملة. مجانًا وبدون تحميل.">
+<meta name="keywords" content="شهاب, لعبة 3D, WebGL, لعبة عربية, متصفح, Shehab, browser game">
+<meta name="author" content="Mohamed Ibrahem">
+<link rel="canonical" href="https://mi2584728-code.github.io/shehab/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="favicon.svg">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a16'/%3E%3Cpath d='M34 8 18 36h12l-4 20 18-30H32z' fill='%2322e6ff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<meta property="og:site_name" content="شهاب">
+<meta property="og:title" content="شهاب — لعبة ثلاثية الأبعاد في المتصفح">
+<meta property="og:description" content="عدّي بين الكواكب، لمّ التراب النجمي، ووصل للشمس. لعبة WebGL خام بدون أي مكتبة، بواجهة عربية كاملة.">
+<meta property="og:url" content="https://mi2584728-code.github.io/shehab/">
+<meta property="og:image" content="https://mi2584728-code.github.io/shehab/screenshots/gameplay-1.png">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="شهاب — لعبة ثلاثية الأبعاد في المتصفح">
+<meta name="twitter:description" content="لعبة WebGL خام بواجهة عربية: خمس حارات، ثلاث مراحل، وصوت مولّد بالكود.">
+<meta name="twitter:image" content="https://mi2584728-code.github.io/shehab/screenshots/gameplay-1.png">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "شهاب",
+  "alternateName": "Shehab",
+  "url": "https://mi2584728-code.github.io/shehab/",
+  "description": "لعبة ثلاثية الأبعاد في المتصفح مبنية بـ WebGL خام بدون أي مكتبة خارجية.",
+  "genre": ["Arcade", "Runner"],
+  "gamePlatform": ["Web browser"],
+  "applicationCategory": "Game",
+  "operatingSystem": "Any",
+  "inLanguage": ["ar", "en"],
+  "author": { "@type": "Person", "name": "Mohamed Ibrahem" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EGP" }
+}
+</script>
 </head>
 <body>
-<canvas id="view" aria-label="شاشة اللعبة"></canvas>
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <span class="brand-mark" aria-hidden="true">✦</span>
+    <span class="brand-text">شهاب<small>SHEHAB</small></span>
+  </a>
+  <nav class="site-nav" aria-label="روابط الصفحة">
+    <a href="#features">المميزات</a>
+    <a href="#how">طريقة اللعب</a>
+    <a href="#shots">صور</a>
+    <a href="#tech">التقنية</a>
+    <a href="#faq">أسئلة</a>
+    <a class="nav-cta" href="play.html">العب الآن</a>
+  </nav>
+</header>
 
-<!-- ============ شريط المعلومات ============ -->
-<div id="hud" class="hidden" aria-live="polite">
-  <div class="hud-row">
-    <div class="hud-box">
-      <span class="hud-label">النقاط</span>
-      <span id="hud-score" class="hud-value">0</span>
+<main>
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="hero-stars" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <p class="eyebrow">لعبة ثلاثية الأبعاد في المتصفح</p>
+      <h1 class="hero-title">شهاب</h1>
+      <p class="hero-sub">عدّي بين الكواكب، لمّ التراب النجمي، ووصل للشمس قبل ما دروعك تخلص.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="play.html">العب الآن</a>
+        <a class="btn ghost" href="#how">طريقة اللعب</a>
+      </div>
+      <ul class="hero-facts">
+        <li><b>٥</b><span>حارات</span></li>
+        <li><b>٣</b><span>مراحل</span></li>
+        <li><b>٥</b><span>باور أب</span></li>
+        <li><b>٠</b><span>مكتبات خارجية</span></li>
+      </ul>
     </div>
-    <div class="hud-box">
-      <span class="hud-label">المسافة</span>
-      <span id="hud-dist" class="hud-value">0<span class="hud-unit">م</span></span>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section id="features" class="section">
+    <h2>ليه شهاب مختلف؟</h2>
+    <p class="section-lead">كل حاجة في اللعبة مكتوبة من الصفر: المحرك، الرياضيات، الأشكال، الأصوات، والواجهة.</p>
+    <div class="cards">
+      <article class="card">
+        <span class="card-ico">◈</span>
+        <h3>WebGL خام</h3>
+        <p>مفيش three.js ولا Babylon ولا أي مكتبة. شيدر واحد، مخازن ثابتة، ومصفوفات مكتوبة بإيد.</p>
+      </article>
+      <article class="card">
+        <span class="card-ico">✦</span>
+        <h3>هندسة مولّدة بالكود</h3>
+        <p>الصخور والكواكب والمركبة كلها مبنية رأس برأس في الكود — صفر ملفات موديل وصفر صور.</p>
+      </article>
+      <article class="card">
+        <span class="card-ico">♪</span>
+        <h3>صوت إجرائي</h3>
+        <p>المحرك والالتقاط والاصطدام والموسيقى كلها مذبذبات وضجيج بيتولّدوا وقت التشغيل بـ Web Audio.</p>
+      </article>
+      <article class="card">
+        <span class="card-ico">📱</span>
+        <h3>موبايل بجد</h3>
+        <p>سحب وأزرار لمس كبيرة، مناطق آمنة للآيفون، اهتزاز، وتصميم بيشتغل في الوضعين.</p>
+      </article>
+      <article class="card">
+        <span class="card-ico">☰</span>
+        <h3>عربي RTL</h3>
+        <p>الواجهة كلها عربية باتجاه من اليمين للشمال، مع تبديل كامل للإنجليزي.</p>
+      </article>
+      <article class="card">
+        <span class="card-ico">⚡</span>
+        <h3>خفيف وسريع</h3>
+        <p>الصفحة كلها أقل من ٢٥٠ كيلوبايت، بدون أي طلب شبكة بعد التحميل، وبتشتغل أوفلاين.</p>
+      </article>
+      <article class="card">
+        <span class="card-ico">🏆</span>
+        <h3>إنجازات وأرقام</h3>
+        <p>١٥ إنجاز، أفضل ٥ نتائج محفوظة، وإحصائيات لكل جولة على جهازك بس.</p>
+      </article>
+      <article class="card">
+        <span class="card-ico">⚙</span>
+        <h3>إعدادات حقيقية</h3>
+        <p>جودة تلقائية، تقليل حركة، تباين عالي، مستوى صوت، واهتزاز — كلها بتتحفظ.</p>
+      </article>
     </div>
-    <div class="hud-box">
-      <span class="hud-label">السرعة</span>
-      <span id="hud-speed" class="hud-value">0<span class="hud-unit">كم/س</span></span>
+  </section>
+
+  <!-- ================= HOW ================= -->
+  <section id="how" class="section alt">
+    <h2>طريقة اللعب</h2>
+    <p class="section-lead">الهدف بسيط: ٣٥٠٠ متر من غير ما الدروع التلاتة تخلص.</p>
+    <div class="split">
+      <div class="panel">
+        <h3>الكمبيوتر</h3>
+        <ul class="keys">
+          <li><kbd>←</kbd><kbd>→</kbd> أو <kbd>A</kbd><kbd>D</kbd><span>تنقل بين الحارات</span></li>
+          <li><kbd>مسافة</kbd> أو <kbd>↑</kbd><span>قفز فوق الحواجز المنخفضة</span></li>
+          <li><kbd>↓</kbd> أو <kbd>S</kbd><span>انزلاق تحت البوابات العالية</span></li>
+          <li><kbd>P</kbd> أو <kbd>Esc</kbd><span>إيقاف مؤقت</span></li>
+          <li><kbd>M</kbd><span>كتم الصوت</span></li>
+          <li><kbd>F</kbd><span>ملء الشاشة</span></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>الموبايل</h3>
+        <ul class="keys">
+          <li><kbd>اسحب يمين/شمال</kbd><span>تنقل بين الحارات</span></li>
+          <li><kbd>اسحب لفوق</kbd><span>قفز</span></li>
+          <li><kbd>اسحب لتحت</kbd><span>انزلاق</span></li>
+          <li><kbd>ضغطة قصيرة</kbd><span>قفز سريع</span></li>
+          <li><kbd>الأزرار</kbd><span>بديل للسحب على الشاشات الكبيرة</span></li>
+        </ul>
+      </div>
     </div>
+    <div class="rules">
+      <div class="rule"><b>الدروع</b><p>٣ دروع في البداية. كل ضربة بتاكل درع وتوقف سرعتك شوية. الباور أب بترجّعلك درع.</p></div>
+      <div class="rule"><b>الكومبو</b><p>كل كرة تراب نجمي بتزوّد الكومبو لحد ×٨. لو سبت ٣ ثواني من غير التقاط بيرجع ×١.</p></div>
+      <div class="rule"><b>الباور أب</b><p>مغناطيس، تباطؤ الزمن، نقاط مضاعفة، درع إضافي، ودروع مؤقتة بتعدّيك من أي عقبة.</p></div>
+    </div>
+  </section>
+
+  <!-- ================= SHOTS ================= -->
+  <section id="shots" class="section">
+    <h2>من جوه اللعبة</h2>
+    <p class="section-lead">صور حقيقية من اللعبة على المتصفح (بدون تعديل).</p>
+    <div class="gallery">
+      <figure><img src="screenshots/menu.png" alt="شاشة البداية في لعبة شهاب" loading="lazy" width="1280" height="800"><figcaption>شاشة البداية</figcaption></figure>
+      <figure><img src="screenshots/gameplay-1.png" alt="اللعب في حزام الكويكبات" loading="lazy" width="1280" height="800"><figcaption>حزام الكويكبات</figcaption></figure>
+      <figure><img src="screenshots/gameplay-2.png" alt="اللعب في السديم البنفسجي" loading="lazy" width="1280" height="800"><figcaption>السديم البنفسجي</figcaption></figure>
+      <figure><img src="screenshots/gameplay-3.png" alt="اللعب في طريق الشمس" loading="lazy" width="1280" height="800"><figcaption>طريق الشمس</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ================= TECH ================= -->
+  <section id="tech" class="section alt">
+    <h2>تحت الغطاء</h2>
+    <p class="section-lead">أرقام حقيقية من الكود المنشور، مش وعود.</p>
+    <div class="stats">
+      <div><b>11</b><span>ملف JavaScript</span></div>
+      <div><b>0</b><span>مكتبة خارجية</span></div>
+      <div><b>1</b><span>شيدر لكل الحالات</span></div>
+      <div><b>15</b><span>إنجاز</span></div>
+    </div>
+    <div class="tech-grid">
+      <div>
+        <h3>الرياضيات</h3>
+        <p>مصفوفات ٤×٤ بترتيب column-major، إسقاط منظوري، كاميرا lookAt، ومصفوفة معدلات طبيعية = منقول معكوس الجزء ٣×٣.</p>
+      </div>
+      <div>
+        <h3>الشيدر</h3>
+        <p>إضاءة لامبير + لمعة Blinn-Phong + حافة توهج، ضباب أسّي تربيعي، وخطوط الطريق محسوبة في المجزّئ من إحداثيات العالم.</p>
+      </div>
+      <div>
+        <h3>اللعبة</h3>
+        <p>خطوة زمنية ثابتة ١/٦٠ بمُراكم، توليد بالمسافة مش بالإطارات، وتصادم صناديق ثلاثي المحاور بتسامح للاعب.</p>
+      </div>
+      <div>
+        <h3>الاختبار</h3>
+        <p>حزمة اختبارات بتشتغل جوه الصفحة المنشورة: رياضيات، شيدر، أشكال، منطق، واجهة، وأداء — بتتفتح بـ <code>play.html?selftest=1</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section id="faq" class="section">
+    <h2>أسئلة متكررة</h2>
+    <div class="faq">
+      <details><summary>محتاج تحميل أو تثبيت؟</summary><p>لأ. بتفتح اللينك وبتلعب على طول من المتصفح.</p></details>
+      <details><summary>بيشتغل على الموبايل؟</summary><p>أيوه، بلمس كامل وأزرار كبيرة. لو الموبايل قديم، اللعبة بتنزّل الجودة لوحدها لو الإطارات قلّت.</p></details>
+      <details><summary>فيه إعلانات أو تتبع؟</summary><p>لأ. صفر إعلانات، صفر تحليلات، وصفر طلبات شبكة بعد تحميل الصفحة.</p></details>
+      <details><summary>الأصوات من ملفات؟</summary><p>لأ. كل صوت بيتولّد لحظيًا بـ Web Audio API: مذبذبات وضجيج ومُرشّحات.</p></details>
+      <details><summary>نتائجي بتتحفظ فين؟</summary><p>في متصفحك بس (localStorage). مفيش سيرفر ومفيش حساب.</p></details>
+      <details><summary>الكود مفتوح؟</summary><p>أيوه، على <a href="https://github.com/mi2584728-code/shehab" rel="noopener">GitHub</a>، مع قائمة الأفكار الكاملة في <code>IDEAS.md</code>.</p></details>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <h2>جاهز تعدّي بين الكواكب؟</h2>
+    <a class="btn primary big" href="play.html">ابدأ الرحلة</a>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-brand"><span aria-hidden="true">✦</span> شهاب — Shehab</p>
+    <p class="footer-links">
+      <a href="play.html">العب</a>
+      <a href="https://github.com/mi2584728-code/shehab" rel="noopener">GitHub</a>
+      <a href="IDEAS.md">قائمة الأفكار</a>
+      <a href="README.md">التوثيق</a>
+    </p>
+    <p class="footer-note">لعبة تعليمية مفتوحة للاطلاع والتعلّم — كل حاجة فيها مكتوبة من الصفر.</p>
   </div>
-  <div class="hud-row hud-row-bottom">
-    <div id="hud-shields" class="hud-shields"></div>
-    <div id="hud-combo" class="hud-combo"></div>
-    <button id="btn-pause" class="hud-btn" type="button" aria-label="إيقاف مؤقت">⏸</button>
-  </div>
-  <div id="hud-best" class="hud-best">أفضل نتيجة: <span id="hud-best-val">0</span></div>
-</div>
-
-<!-- ============ أزرار اللمس ============ -->
-<div id="touch" class="hidden">
-  <button class="tbtn" data-act="left" type="button" aria-label="يسار">◀</button>
-  <button class="tbtn" data-act="jump" type="button" aria-label="قفز">⤒</button>
-  <button class="tbtn" data-act="slide" type="button" aria-label="انزلاق">⤓</button>
-  <button class="tbtn" data-act="right" type="button" aria-label="يمين">▶</button>
-</div>
-
-<!-- ============ الشاشات ============ -->
-<div id="screens">
-
-  <section id="screen-start" class="screen">
-    <div class="panel">
-      <h1 class="title">شهاب<span class="title-en">Shehab</span></h1>
-      <p class="subtitle">سباق نيون ثلاثي الأبعاد — بـ WebGL خام</p>
-      <p class="lead">اجمع الطاقة، تفادَ الحواجز، واكسر رقمك.</p>
-      <div class="how">
-        <div class="how-col">
-          <h3>الكمبيوتر</h3>
-          <p><b>◀ ▶</b> أو <b>A D</b> للتحرك بين الحارات</p>
-          <p><b>مسافة</b> للقفز</p>
-          <p><b>▼</b> أو <b>S</b> للانزلاق</p>
-          <p><b>P</b> إيقاف مؤقت</p>
-        </div>
-        <div class="how-col">
-          <h3>الموبايل</h3>
-          <p>اسحب <b>يمين/شمال</b> للتحرك</p>
-          <p>اسحب <b>لفوق</b> للقفز</p>
-          <p>اسحب <b>لتحت</b> للانزلاق</p>
-          <p>أو استخدم الأزرار تحت</p>
-        </div>
-      </div>
-      <button id="btn-start" class="btn btn-primary" type="button">ابدأ اللعب</button>
-      <div class="toggles">
-        <button id="btn-sound" class="btn btn-ghost" type="button">الصوت: مفتوح</button>
-        <button id="btn-quality" class="btn btn-ghost" type="button">الجودة: عالية</button>
-      </div>
-      <p class="foot">الهدف: ٣٠٠٠ متر · ٣ دروع · ٥ حارات</p>
-    </div>
-  </section>
-
-  <section id="screen-pause" class="screen hidden">
-    <div class="panel">
-      <h2 class="title-sm">إيقاف مؤقت</h2>
-      <p class="lead">خذ نفسك... الطريق مستنيك.</p>
-      <button id="btn-resume" class="btn btn-primary" type="button">استمر</button>
-      <div class="toggles">
-        <button id="btn-restart-p" class="btn btn-ghost" type="button">إعادة من الأول</button>
-        <button id="btn-menu-p" class="btn btn-ghost" type="button">القائمة</button>
-      </div>
-    </div>
-  </section>
-
-  <section id="screen-over" class="screen hidden">
-    <div class="panel">
-      <h2 class="title-sm" id="over-title">انتهت اللعبة</h2>
-      <p class="lead" id="over-reason">اصطدمت بحاجز</p>
-      <div class="stats">
-        <div class="stat"><span class="stat-label">النقاط</span><span class="stat-value" id="over-score">0</span></div>
-        <div class="stat"><span class="stat-label">المسافة</span><span class="stat-value" id="over-dist">0م</span></div>
-        <div class="stat"><span class="stat-label">أفضل نتيجة</span><span class="stat-value" id="over-best">0</span></div>
-      </div>
-      <p class="newbest hidden" id="over-newbest">رقم قياسي جديد!</p>
-      <button id="btn-retry" class="btn btn-primary" type="button">أعد المحاولة</button>
-      <div class="toggles">
-        <button id="btn-menu-o" class="btn btn-ghost" type="button">القائمة</button>
-      </div>
-    </div>
-  </section>
-
-  <section id="screen-win" class="screen hidden">
-    <div class="panel">
-      <h2 class="title-sm win">وصلت!</h2>
-      <p class="lead" id="win-reason">أكملت الطريق كله</p>
-      <div class="stats">
-        <div class="stat"><span class="stat-label">النقاط</span><span class="stat-value" id="win-score">0</span></div>
-        <div class="stat"><span class="stat-label">الزمن</span><span class="stat-value" id="win-time">0ث</span></div>
-        <div class="stat"><span class="stat-label">أفضل نتيجة</span><span class="stat-value" id="win-best">0</span></div>
-      </div>
-      <button id="btn-again" class="btn btn-primary" type="button">العب تاني</button>
-      <div class="toggles">
-        <button id="btn-menu-w" class="btn btn-ghost" type="button">القائمة</button>
-      </div>
-    </div>
-  </section>
-
-  <section id="screen-error" class="screen hidden">
-    <div class="panel">
-      <h2 class="title-sm">المتصفح مش داعم WebGL</h2>
-      <p class="lead">اللعبة محتاجة WebGL. جرّب تحديث المتصفح أو تشغيله من كروم.</p>
-    </div>
-  </section>
-</div>
-
-<div id="boot" class="boot">
-  <div class="boot-logo">شهاب</div>
-  <div class="boot-bar"><i id="boot-fill"></i></div>
-  <div class="boot-txt" id="boot-txt">بنجهّز المضلعات...</div>
-</div>
-
-<div id="flash" class="flash"></div>
-
-<script src="math.js"></script>
-<script src="gl.js"></script>
-<script src="meshes.js"></script>
-<script src="audio.js"></script>
-<script src="game.js"></script>
-<script src="render.js"></script>
-<script src="main.js"></script>
+</footer>
 </body>
 </html>

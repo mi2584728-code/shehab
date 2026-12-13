@@ -1,0 +1,284 @@
+/* ============================================================
+   شهاب — css/site.css
+   صفحة الهبوط: نيون هادي، RTL، تصميم متجاوب، وحركة خفيفة.
+   ============================================================ */
+
+:root {
+  --bg: #05060f;
+  --bg-2: #080b1a;
+  --ink: #eaf4ff;
+  --muted: #9fb2cc;
+  --cyan: #35e6ff;
+  --violet: #a45cff;
+  --amber: #ffb347;
+  --line: rgba(120, 200, 255, 0.16);
+  --card: rgba(12, 18, 38, 0.66);
+  --font: "Segoe UI", "Noto Kufi Arabic", "Cairo", Tahoma, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------- الهيدر ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px clamp(14px, 4vw, 40px);
+  background: rgba(5, 6, 15, 0.78);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); }
+.brand:hover { text-decoration: none; }
+.brand-mark {
+  font-size: 22px;
+  color: var(--cyan);
+  text-shadow: 0 0 18px rgba(53, 230, 255, 0.8);
+}
+.brand-text { font-weight: 800; font-size: 19px; display: flex; flex-direction: column; line-height: 1.1; }
+.brand-text small { font-size: 9px; letter-spacing: 0.42em; color: var(--muted); font-weight: 500; }
+.site-nav { display: flex; align-items: center; gap: clamp(8px, 2vw, 20px); font-size: 14px; flex-wrap: wrap; }
+.site-nav a { color: var(--muted); }
+.site-nav a:hover { color: var(--ink); text-decoration: none; }
+.nav-cta {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(53, 230, 255, 0.95), rgba(90, 110, 255, 0.95));
+  color: #04121b !important;
+  font-weight: 800;
+}
+@media (max-width: 720px) {
+  .site-nav a:not(.nav-cta) { display: none; }
+}
+
+/* ---------- الهيرو ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(52px, 11vw, 120px) 20px clamp(40px, 8vw, 80px);
+  text-align: center;
+  background:
+    radial-gradient(120% 90% at 50% -10%, rgba(60, 40, 160, 0.55) 0%, rgba(5, 6, 15, 0) 60%),
+    radial-gradient(90% 70% at 80% 20%, rgba(53, 230, 255, 0.12) 0%, rgba(5, 6, 15, 0) 55%),
+    linear-gradient(180deg, #070a18 0%, #05060f 100%);
+}
+.hero-stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.6px 1.6px at 12% 22%, #fff 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 28% 68%, #cfe9ff 50%, transparent 51%),
+    radial-gradient(1.8px 1.8px at 44% 34%, #fff 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 63% 74%, #e6f6ff 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 78% 28%, #fff 50%, transparent 51%),
+    radial-gradient(1.1px 1.1px at 88% 58%, #d9ecff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 34% 12%, #fff 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 55% 86%, #fff 50%, transparent 51%);
+  opacity: 0.85;
+  animation: twinkle 6s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes twinkle { from { opacity: 0.45; } to { opacity: 0.95; } }
+.hero-glow {
+  position: absolute;
+  width: 520px; height: 520px;
+  inset-inline-start: 50%;
+  top: -220px;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(164, 92, 255, 0.35), rgba(164, 92, 255, 0) 65%);
+  filter: blur(6px);
+  pointer-events: none;
+}
+.hero-inner { position: relative; max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  margin: 0 0 6px;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  color: var(--cyan);
+  text-transform: uppercase;
+}
+.hero-title {
+  margin: 0;
+  font-size: clamp(64px, 17vw, 150px);
+  line-height: 0.95;
+  font-weight: 900;
+  background: linear-gradient(180deg, #ffffff, #8fefff 42%, #a45cff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 12px 44px rgba(53, 230, 255, 0.28));
+}
+.hero-sub {
+  margin: 14px auto 22px;
+  max-width: 44ch;
+  font-size: clamp(15px, 2.6vw, 19px);
+  color: #cfe2f5;
+}
+.hero-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 26px;
+  border-radius: 14px;
+  font-weight: 800;
+  font-size: 16px;
+  border: 1px solid var(--line);
+  transition: transform 140ms ease, filter 140ms ease, border-color 140ms ease;
+}
+.btn:hover { text-decoration: none; transform: translateY(-1px); }
+.btn.primary {
+  background: linear-gradient(180deg, #35e6ff, #5a6eff);
+  color: #04121b;
+  border-color: transparent;
+  box-shadow: 0 14px 40px rgba(53, 230, 255, 0.25);
+}
+.btn.primary:hover { filter: brightness(1.07); }
+.btn.ghost { color: var(--ink); background: rgba(255, 255, 255, 0.04); }
+.btn.ghost:hover { border-color: var(--cyan); }
+.btn.big { padding: 16px 34px; font-size: 18px; }
+
+.hero-facts {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: clamp(18px, 5vw, 54px);
+  padding: 0;
+  margin: 34px 0 0;
+}
+.hero-facts li { display: flex; flex-direction: column; align-items: center; }
+.hero-facts b { font-size: 26px; color: #fff; }
+.hero-facts span { font-size: 12px; color: var(--muted); }
+
+/* ---------- الأقسام ---------- */
+.section { padding: clamp(46px, 8vw, 90px) clamp(16px, 5vw, 48px); max-width: 1140px; margin: 0 auto; }
+.section.alt {
+  max-width: none;
+  background: linear-gradient(180deg, rgba(12, 18, 40, 0.55), rgba(5, 6, 15, 0));
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.section.alt > * { max-width: 1140px; margin-inline: auto; }
+.section h2 { font-size: clamp(24px, 4.4vw, 38px); margin: 0 0 8px; }
+.section-lead { color: var(--muted); margin: 0 0 28px; font-size: 15px; }
+
+/* ---------- كروت المميزات ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+.card {
+  padding: 20px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+.card:hover { transform: translateY(-3px); border-color: rgba(53, 230, 255, 0.45); }
+.card-ico { font-size: 22px; color: var(--cyan); display: block; margin-bottom: 6px; }
+.card h3 { margin: 0 0 6px; font-size: 17px; }
+.card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+/* ---------- طريقة اللعب ---------- */
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.panel { padding: 20px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
+.panel h3 { margin: 0 0 12px; font-size: 17px; }
+.keys { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.keys li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); }
+.keys span { color: #cfe2f5; }
+kbd {
+  font-family: inherit;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--line);
+  color: #fff;
+}
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.rule { padding: 18px; border-radius: 16px; background: rgba(53, 230, 255, 0.06); border: 1px solid rgba(53, 230, 255, 0.22); }
+.rule b { color: var(--cyan); }
+.rule p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+
+/* ---------- المعرض ---------- */
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.gallery figure { margin: 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #04050c; }
+.gallery img { width: 100%; display: block; }
+.gallery figcaption { padding: 8px 12px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
+
+/* ---------- الأرقام والتقنية ---------- */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-bottom: 22px; }
+.stats div { padding: 18px; border-radius: 16px; text-align: center; background: var(--card); border: 1px solid var(--line); }
+.stats b { display: block; font-size: 30px; color: #fff; }
+.stats span { font-size: 12.5px; color: var(--muted); }
+.tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+.tech-grid > div { padding: 18px; border-radius: 16px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--line); }
+.tech-grid h3 { margin: 0 0 6px; font-size: 16px; color: var(--cyan); }
+.tech-grid p { margin: 0; color: var(--muted); font-size: 14px; }
+code {
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: 0.92em;
+  background: rgba(255, 255, 255, 0.07);
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
+/* ---------- الأسئلة ---------- */
+.faq { display: grid; gap: 10px; }
+.faq details {
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.faq summary { cursor: pointer; font-weight: 700; font-size: 15px; }
+.faq p { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+
+/* ---------- شريط الدعوة ---------- */
+.cta-band {
+  text-align: center;
+  padding: clamp(40px, 7vw, 76px) 20px;
+  background:
+    radial-gradient(80% 120% at 50% 0%, rgba(164, 92, 255, 0.28), rgba(5, 6, 15, 0) 70%),
+    linear-gradient(180deg, #070a18, #05060f);
+  border-top: 1px solid var(--line);
+}
+.cta-band h2 { margin: 0 0 18px; font-size: clamp(22px, 4vw, 34px); }
+
+/* ---------- الفوتر ---------- */
+.site-footer { border-top: 1px solid var(--line); padding: 28px 20px 36px; background: #04050c; }
+.footer-inner { max-width: 1140px; margin: 0 auto; text-align: center; display: grid; gap: 8px; }
+.footer-brand { margin: 0; font-weight: 800; }
+.footer-brand span { color: var(--cyan); }
+.footer-links { margin: 0; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; font-size: 14px; }
+.footer-links a { color: var(--muted); }
+.footer-links a:hover { color: var(--ink); }
+.footer-note { margin: 0; color: rgba(160, 190, 220, 0.6); font-size: 12.5px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-stars { animation: none; }
+  .card:hover, .btn:hover { transform: none; }
+}

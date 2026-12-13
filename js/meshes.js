@@ -181,6 +181,18 @@
     return this;
   };
 
+  /* مستطيل ظل: UV في aNormal.xy، لون أسود، في مستوى XZ */
+  Builder.prototype.shadowPlane = function () {
+    const pts = [[-1, -1, 0, 0], [1, -1, 1, 0], [1, 1, 1, 1], [-1, 1, 0, 1]];
+    const idx = [0, 1, 2, 0, 2, 3];
+    for (let i = 0; i < 4; i++) {
+      const p = pts[i];
+      this.v.push(p[0], 0, p[1], p[2], p[3], 1, 0, 0, 0);
+    }
+    for (let i = 0; i < idx.length; i++) this.i.push(idx[i]);
+    return this;
+  };
+
   /* مربع ملء الشاشة في إحداثيات القطع (للسماء) — UV في aNormal.xy */
   Builder.prototype.skyQuad = function () {
     const a = this.vert(-1, -1, 0.999, 0, 0, 0);
@@ -227,6 +239,9 @@
 
     // حلقة
     M.ring = new Builder().torus(1, 0.11, 26, 8).mesh();
+
+    // مجسّم ثماني (باور أب)
+    M.octa = new Builder().octa(1).mesh();
 
     // ثلاث صخور مختلفة
     M.rock1 = new Builder().rock(1, 11, 8, 1.3).mesh();
@@ -336,8 +351,8 @@
     // الأرضية: مستطيل واحد كبير (مش شرائح)
     M.ground = new Builder().planeXZ(220, 470, -205).mesh();
 
-    // ظل مسطح 1×1
-    M.shadow = new Builder().planeXZ(1, 1, 0).mesh();
+    // ظل مسطح 1×1 بتدرّج ناعم (UV حقيقي)
+    M.shadow = new Builder().shadowPlane().mesh();
 
     // مربع السماء
     M.sky = new Builder().skyQuad().mesh();

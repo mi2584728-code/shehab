@@ -322,6 +322,12 @@
         this.addGlow(px, py + 0.5, 0, 4.6, 0.4, 1.0, 0.9, 0.3 + 0.15 * Math.sin(time * 9));
       }
 
+      // 10.5) شمس بعيدة في المرحلة الأخيرة
+      if (game.stage >= 2) {
+        this.addGlow(0, 26, -230, 120, 1.0, 0.55, 0.18, 0.45);
+        this.addGlow(0, 26, -230, 60, 1.0, 0.85, 0.5, 0.55);
+      }
+
       // 11) الجزيئات + خطوط السرعة
       this.emitTrail(game, dt, time);
       for (let i = 0; i < this.particles.length; i++) {
@@ -344,11 +350,11 @@
       // 12) الظلال
       if (this.q.shadows) {
         const gl2 = GL.gl;
-        GL.shadowQuad(M.shadow, px, 0, 2.6, 3.4, 0.42 * (1 - U.clamp(py * 0.4, 0, 0.7)));
+        GL.shadowQuad(M.shadow, px, 0, 1.3, 1.7, 0.5 * (1 - U.clamp(py * 0.4, 0, 0.7)));
         for (let i = 0; i < obs.length; i++) {
           const o = obs[i];
           if (o.z > -30 && o.z < 8 && o.kind !== 'laser' && o.kind !== 'arch') {
-            GL.shadowQuad(M.shadow, o.x, o.z, o.w * 1.1, o.d * 1.6, 0.3);
+            GL.shadowQuad(M.shadow, o.x, o.z, o.w * 0.55, o.d * 0.8, 0.34);
           }
         }
       }
