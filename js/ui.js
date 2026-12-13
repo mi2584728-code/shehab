@@ -190,10 +190,10 @@
       if (c.best !== best) { c.best = best; if (this.el['hud-best']) this.el['hud-best'].textContent = SH.U.fmt(best); }
       // الباور أب
       const pw = [];
-      if (h.power.magnet > 0) pw.push(['magnet', h.power.magnet, '🧲']);
-      if (h.power.slow > 0) pw.push(['slow', h.power.slow, '⏳']);
+      if (h.power.magnet > 0) pw.push(['magnet', h.power.magnet, '◉']);
+      if (h.power.slow > 0) pw.push(['slow', h.power.slow, '◔']);
       if (h.power.x2 > 0) pw.push(['x2', h.power.x2, '×٢']);
-      if (h.power.ghost > 0) pw.push(['ghost', h.power.ghost, '🛡']);
+      if (h.power.ghost > 0) pw.push(['ghost', h.power.ghost, '◈']);
       const key = pw.map(p => p[0] + Math.ceil(p[1])).join(',');
       if (c.powers !== key) {
         c.powers = key;
