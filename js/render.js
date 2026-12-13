@@ -155,6 +155,7 @@
       this.drawCalls = 0;
       const speedNorm = U.clamp((game.speed - 18) / 36, 0, 1);
       this.speedNorm = speedNorm;
+      const aspect0 = this.w / Math.max(1, this.h);
 
       // لوحة الألوان بتتنقل بنعومة بين المراحل
       this.palTarget = this.makePal(PALETTES[game.stage] || PALETTES[0]);
@@ -170,7 +171,7 @@
       const eyeY = 3.15 + game.y * 0.42 + (game.sliding ? -0.3 : 0);
       this.camPos[0] = game.x * 0.5 + sx;
       this.camPos[1] = eyeY + sy;
-      this.camPos[2] = 7.1 - speedNorm * 0.7;
+      this.camPos[2] = 7.1 - speedNorm * 0.7 + (aspect0 < 0.85 ? (0.85 - aspect0) * 4.5 : 0);
       this.camTarget[0] = game.x * 0.8;
       this.camTarget[1] = 1.15 + game.y * 0.55;
       this.camTarget[2] = -20;

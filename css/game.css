@@ -249,7 +249,8 @@ body.game-body {
 #touch-controls {
   position: absolute;
   inset-inline: 0;
-  bottom: calc(56px + env(safe-area-inset-bottom));
+  direction: ltr;
+  bottom: calc(10px + env(safe-area-inset-bottom));
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 10px;
@@ -272,6 +273,8 @@ body.game-body {
   background: rgba(53, 230, 255, 0.28);
 }
 body:not(.has-touch) #touch-controls { display: none !important; }
+body.has-touch .hud-bottom { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
+body.has-touch .fps { bottom: calc(84px + env(safe-area-inset-bottom)); }
 body:not(.has-touch) .touch-only { display: none; }
 body.has-touch .desk-only { display: none; }
 
