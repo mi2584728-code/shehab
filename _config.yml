@@ -1,0 +1,6 @@
+# ملفات داخلية للشغل: متتنشرش على الموقع
+exclude:
+  - IDEAS.md
+  - README.md
+  - test
+  - _config.yml
