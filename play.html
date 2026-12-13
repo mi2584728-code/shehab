@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#05060f">
+<title data-i18n="title.game">شهاب — العب الآن</title>
+<meta name="description" content="شهاب — لعبة ثلاثية الأبعاد في المتصفح: عدّي بين الكواكب، لمّ التراب النجمي، ووصل للشمس. WebGL خام بدون أي مكتبة. A 3D browser game built with raw WebGL.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="شهاب — لعبة 3D في المتصفح">
+<meta property="og:description" content="لعبة ثلاثية الأبعاد بـ WebGL خام: تنقّل، اقفز، انزلق، ولمّ التراب النجمي قبل ما الدروع تخلص.">
+<meta property="og:url" content="https://mi2584728-code.github.io/shehab/play.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body class="game-body">
+<div id="stage">
+  <canvas id="view" aria-label="ساحة اللعب ثلاثية الأبعاد" role="img"></canvas>
+  <div id="flash" aria-hidden="true"></div>
+
+  <!-- ================= HUD ================= -->
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="hud-block">
+        <span class="lbl" data-i18n="hud.score">النقاط</span>
+        <span class="val" id="hud-score">0</span>
+      </div>
+      <div class="hud-center">
+        <div class="bar" id="hud-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <i id="hud-progress-fill"></i>
+        </div>
+        <span id="hud-stage" class="stage-label" data-i18n="stage.1">حزام الكويكبات</span>
+      </div>
+      <div class="hud-block end">
+        <span class="lbl" data-i18n="hud.distance">المسافة</span>
+        <span class="val"><span id="hud-distance">0</span><small data-i18n="hud.meter">م</small></span>
+      </div>
+    </div>
+    <div class="hud-bottom">
+      <div id="hud-shields" class="shields" aria-label="الدروع"></div>
+      <div class="speed"><span id="hud-speed">0</span><small data-i18n="hud.kmh">كم/س</small></div>
+      <div class="best-mini"><span data-i18n="hud.best">الأفضل</span> <b id="hud-best">0</b></div>
+    </div>
+    <div id="hud-combo" class="hidden">×<span id="hud-combo-val">2</span></div>
+    <div id="hud-powers"></div>
+    <button id="btn-pause" class="icon-btn" aria-label="إيقاف مؤقت">⏸</button>
+    <div id="fps" class="fps" aria-hidden="true"></div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ================= أزرار اللمس ================= -->
+  <div id="touch-controls" class="hidden" aria-hidden="false">
+    <button data-act="left" aria-label="يسار">◀</button>
+    <button data-act="jump" aria-label="قفز">⤒</button>
+    <button data-act="slide" aria-label="انزلاق">⤓</button>
+    <button data-act="right" aria-label="يمين">▶</button>
+  </div>
+
+  <!-- ================= التحميل ================= -->
+  <section id="scr-loading" class="screen loading">
+    <div class="logo-mark" aria-hidden="true">✦</div>
+    <h1 class="logo">شهاب</h1>
+    <p class="logo-en">SHEHAB</p>
+    <div class="load-track"><i id="load-bar"></i></div>
+    <p id="load-msg" class="muted" data-i18n="loading">بيتم التحميل…</p>
+    <div id="err-box" class="err hidden">
+      <p class="msg">—</p>
+      <p class="muted" data-i18n="err.hint">لو المشكلة مستمرة، شغّل اللعبة على متصفح تاني.</p>
+    </div>
+  </section>
+
+  <!-- ================= القائمة ================= -->
+  <section id="scr-menu" class="screen hidden">
+    <div class="logo-mark" aria-hidden="true">✦</div>
+    <h1 class="logo">شهاب</h1>
+    <p class="logo-en">SHEHAB</p>
+    <p class="tagline" data-i18n="menu.tagline">عدّي بين الكواكب، لمّ التراب النجمي، ووصل للشمس قبل ما دروعك تخلص.</p>
+    <div class="best-badge">
+      <span data-i18n="menu.best">أفضل نتيجة</span>
+      <b id="menu-best">0</b>
+    </div>
+    <div class="menu-buttons">
+      <button id="btn-play" class="primary big" data-i18n="menu.play">ابدأ الرحلة</button>
+      <button id="btn-how" data-i18n="menu.how">طريقة اللعب</button>
+      <button id="btn-settings" data-i18n="menu.settings">الإعدادات</button>
+      <button id="btn-ach" data-i18n="menu.achievements">الإنجازات</button>
+      <button id="btn-stats" data-i18n="menu.stats">إحصائياتي</button>
+    </div>
+    <p class="hint">⌨ ← → تنقّل · مسافة قفز · ↓ انزلاق · P إيقاف</p>
+    <p class="hint touch-only" data-i18n="touch.hint">اسحب للتحكم</p>
+  </section>
+
+  <!-- ================= طريقة اللعب ================= -->
+  <section id="scr-howto" class="screen hidden">
+    <h2 data-i18n="how.title">طريقة اللعب</h2>
+    <ul class="how-list">
+      <li><span class="ico">⇄</span><div><b data-i18n="how.move">تنقل بين الحارات</b><small data-i18n="how.move.d">الأسهم يمين/شمال، أو A و D، أو اسحب بإصبعك.</small></div></li>
+      <li><span class="ico">⤒</span><div><b data-i18n="how.jump">قفز</b><small data-i18n="how.jump.d">مسافة أو ↑، أو اسحب لفوق. بيتخطى الحواجز المنخفضة.</small></div></li>
+      <li><span class="ico">⤓</span><div><b data-i18n="how.slide">انزلاق</b><small data-i18n="how.slide.d">↓ أو S، أو اسحب لتحت. بيعدّيك تحت البوابات العالية.</small></div></li>
+      <li><span class="ico">✦</span><div><b data-i18n="how.collect">لمّ التراب النجمي</b><small data-i18n="how.collect.d">كل كرة بتزوّد الكومبو والنقاط. الكومبو بيقع لو سبتها ٣ ثواني.</small></div></li>
+      <li><span class="ico">⚡</span><div><b data-i18n="how.power">الباور أب</b><small data-i18n="how.power.d">مغناطيس، تباطؤ، مضاعف نقاط، درع إضافي، ودروع مؤقتة.</small></div></li>
+      <li><span class="ico">☀</span><div><b data-i18n="how.goal">الهدف</b><small data-i18n="how.goal.d">توصل ٣٥٠٠ متر قبل ما الدروع التلاتة تخلص.</small></div></li>
+    </ul>
+    <button id="btn-how-close" class="primary" data-i18n="how.close">تمام</button>
+  </section>
+
+  <!-- ================= الإعدادات ================= -->
+  <section id="scr-settings" class="screen hidden">
+    <h2 data-i18n="set.title">الإعدادات</h2>
+    <div class="settings">
+      <label class="row"><span data-i18n="set.sound">الصوت</span><input type="checkbox" id="set-sound"></label>
+      <label class="row"><span data-i18n="set.music">الموسيقى</span><input type="checkbox" id="set-music"></label>
+      <label class="row"><span data-i18n="set.volume">مستوى الصوت</span><input type="range" id="set-volume" min="0" max="100" step="5"></label>
+      <label class="row"><span data-i18n="set.quality">الجودة</span>
+        <select id="set-quality">
+          <option value="high" data-i18n="set.quality.high">عالية</option>
+          <option value="balanced" data-i18n="set.quality.balanced">متوازنة</option>
+          <option value="fast" data-i18n="set.quality.fast">سريعة</option>
+        </select>
+      </label>
+      <label class="row"><span data-i18n="set.lang">اللغة</span>
+        <select id="set-lang">
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+        </select>
+      </label>
+      <label class="row"><span data-i18n="set.palette">نمط الألوان</span>
+        <select id="set-palette">
+          <option value="neon" data-i18n="set.palette.neon">نيون</option>
+          <option value="contrast" data-i18n="set.palette.contrast">تباين عالي</option>
+        </select>
+      </label>
+      <label class="row"><span data-i18n="set.motion">تقليل الحركة</span><input type="checkbox" id="set-motion"></label>
+      <label class="row"><span data-i18n="set.haptics">اهتزاز الموبايل</span><input type="checkbox" id="set-haptics"></label>
+    </div>
+    <button id="btn-set-back" class="primary" data-i18n="set.back">رجوع</button>
+  </section>
+
+  <!-- ================= الإنجازات ================= -->
+  <section id="scr-achievements" class="screen hidden">
+    <h2><span data-i18n="ach.title">الإنجازات</span> <small id="ach-count" class="muted"></small></h2>
+    <ul id="ach-list" class="ach-list"></ul>
+    <button id="btn-ach-back" class="primary" data-i18n="set.back">رجوع</button>
+  </section>
+
+  <!-- ================= الإحصائيات ================= -->
+  <section id="scr-stats" class="screen hidden">
+    <h2 data-i18n="stats.title">إحصائياتي</h2>
+    <ul id="stats-list" class="stats-list"></ul>
+    <h3 data-i18n="stats.records">أفضل ٥ نتائج</h3>
+    <ol id="records-list" class="records-list"></ol>
+    <div class="row-buttons">
+      <button id="btn-stats-back" class="primary" data-i18n="set.back">رجوع</button>
+      <button id="btn-reset" class="danger" data-i18n="stats.reset">مسح البيانات</button>
+    </div>
+  </section>
+
+  <!-- ================= الإيقاف ================= -->
+  <section id="scr-pause" class="screen hidden">
+    <h2 data-i18n="pause.title">وقفة صغيرة</h2>
+    <div class="menu-buttons">
+      <button id="btn-resume" class="primary big" data-i18n="pause.resume">كمّل</button>
+      <button id="btn-restart" data-i18n="pause.restart">من الأول</button>
+      <button id="btn-pause-menu" data-i18n="pause.menu">القائمة</button>
+    </div>
+  </section>
+
+  <!-- ================= النهاية ================= -->
+  <section id="scr-over" class="screen hidden">
+    <h2 data-i18n="over.title">خلصت الدروع</h2>
+    <p id="over-reason" class="reason">—</p>
+    <p id="over-record" class="record hidden" data-i18n="over.record">رقم قياسي جديد!</p>
+    <dl class="result-grid">
+      <div><dt data-i18n="over.score">النقاط</dt><dd id="over-score">0</dd></div>
+      <div><dt data-i18n="over.distance">المسافة</dt><dd id="over-distance">0</dd></div>
+      <div><dt data-i18n="over.bestcombo">أطول كومبو</dt><dd id="over-combo">×1</dd></div>
+      <div><dt data-i18n="over.time">الوقت</dt><dd id="over-time">0</dd></div>
+    </dl>
+    <div class="menu-buttons">
+      <button id="btn-retry" class="primary big" data-i18n="over.retry">حاول تاني</button>
+      <button id="btn-over-menu" data-i18n="over.menu">القائمة</button>
+    </div>
+  </section>
+
+  <!-- ================= الفوز ================= -->
+  <section id="scr-win" class="screen hidden">
+    <h2 class="win-title" data-i18n="win.title">وصلت للشمس!</h2>
+    <p class="reason" data-i18n="win.sub">شهاب كامل عدّى من غير ما يطفى.</p>
+    <dl class="result-grid">
+      <div><dt data-i18n="over.score">النقاط</dt><dd id="win-score">0</dd></div>
+      <div><dt data-i18n="over.distance">المسافة</dt><dd id="win-distance">0</dd></div>
+      <div><dt data-i18n="over.bestcombo">أطول كومبو</dt><dd id="win-combo">×1</dd></div>
+      <div><dt data-i18n="over.time">الوقت</dt><dd id="win-time">0</dd></div>
+    </dl>
+    <div class="menu-buttons">
+      <button id="btn-win-again" class="primary big" data-i18n="win.again">العب تاني</button>
+      <button id="btn-share" data-i18n="win.share">انسخ نتيجتك</button>
+      <button id="btn-win-menu" data-i18n="over.menu">القائمة</button>
+    </div>
+  </section>
+</div>
+
+<script src="js/math.js"></script>
+<script src="js/gl.js"></script>
+<script src="js/meshes.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/store.js"></script>
+<script src="js/game.js"></script>
+<script src="js/render.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/input.js"></script>
+<script src="js/selftest.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
