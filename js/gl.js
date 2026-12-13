@@ -344,6 +344,8 @@
       const gl = this.gl;
       gl.uniformMatrix4fv(this.u.uProj, false, IDENT);
       gl.uniformMatrix4fv(this.u.uView, false, IDENT);
+      gl.uniformMatrix4fv(this.u.uModel, false, IDENT);
+      gl.uniformMatrix3fv(this.u.uNormalMat, false, IDENT3);
       gl.uniform1f(this.u.uMode, 6);
       gl.uniform1f(this.u.uAlpha, 1);
       gl.uniform1f(this.u.uTime, time);
@@ -407,6 +409,7 @@
   };
 
   const IDENT = SH.M4.create();
+  const IDENT3 = new Float32Array([1, 0, 0, 0, 1, 0, 0, 0, 1]);
   const WHITE = new Float32Array([1, 1, 1]);
   const ZERO3 = new Float32Array([0, 0, 0]);
 
