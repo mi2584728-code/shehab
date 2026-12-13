@@ -225,7 +225,7 @@ kbd {
 /* ---------- المعرض ---------- */
 .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
 .gallery figure { margin: 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #04050c; }
-.gallery img { width: 100%; display: block; }
+.gallery img { width: 100%; display: block; aspect-ratio: 1280 / 800; height: auto; background: #04050c; }
 .gallery figcaption { padding: 8px 12px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
 
 /* ---------- الأرقام والتقنية ---------- */
