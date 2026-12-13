@@ -367,6 +367,7 @@
     /* سبرايت مسطح (ظل) على الأرض: مستطيل أفقي */
     shadowQuad(mesh, x, z, sx, sz, alpha) {
       const gl = this.gl;
+      gl.bindTexture(gl.TEXTURE_2D, this.tex); // ملمس ناعم: الظل بيخفّ عند الحواف
       gl.uniform1f(this.u.uMode, 5);
       SH.M4.compose(this.modelTmp || (this.modelTmp = SH.M4.create()), x, 0.02, z, 0, 0, 0, sx, 1, sz);
       gl.uniformMatrix4fv(this.u.uModel, false, this.modelTmp);

@@ -348,11 +348,11 @@
       // 12) الظلال
       if (this.q.shadows) {
         const gl2 = GL.gl;
-        GL.shadowQuad(M.shadow, px, 0, 1.3, 1.7, 0.5 * (1 - U.clamp(py * 0.4, 0, 0.7)));
+        GL.shadowQuad(M.shadow, px, 0, 0.95, 1.15, 0.34 * (1 - U.clamp(py * 0.4, 0, 0.7)));
         for (let i = 0; i < obs.length; i++) {
           const o = obs[i];
           if (o.z > -30 && o.z < 8 && o.kind !== 'laser' && o.kind !== 'arch') {
-            GL.shadowQuad(M.shadow, o.x, o.z, o.w * 0.55, o.d * 0.8, 0.34);
+            GL.shadowQuad(M.shadow, o.x, o.z, o.w * 0.45, o.d * 0.6, 0.24);
           }
         }
       }
