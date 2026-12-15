@@ -1,6 +1,6 @@
 # شهاب — Shehab
 
-![شهاب](https://mi2584728-code.github.io/shehab/screenshots/game-1440.png)
+![شهاب](https://mi2584728-code.github.io/assets/shots/shehab.jpg)
 
 لعبة ثلاثية الأبعاد بتشتغل في المتصفح، مكتوبة بـ **WebGL خام** بدون أي مكتبة: المصفوفات والتحويلات والشيدرز والأشكال والأصوات كلها مكتوبة من الصفر.
 
